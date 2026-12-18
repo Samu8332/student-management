@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>🎓 EduManage</h2>
+
+    <nav>
+        <a href="#dashboard" class="active">🏠 Dashboard</a>
+        <a href="#students">👨‍🎓 Students</a>
+        <a href="#addStudent">➕ Add Student</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <p>Student Management</p>
+        <small>Version 1.0</small>
+    </div>
+</div>
+
+<div class="main">
+
+    <header>
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome to Student Management System</p>
+        </div>
+        <div class="profile">👤 Admin</div>
+    </header>
+
+    <section id="dashboard">
+
+        <div class="cards">
+
+            <div class="card blue">
+                <h3>Total Students</h3>
+                <h1 id="count">0</h1>
+                <p>Registered Students</p>
+            </div>
+
+            <div class="card green">
+                <h3>Total Courses</h3>
+                <h1 id="courseCount">0</h1>
+                <p>Available Courses</p>
+            </div>
+
+            <div class="card orange">
+                <h3>Latest Student</h3>
+                <h2 id="latestStudent">None</h2>
+                <p>Recently Added</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="content" id="addStudent">
+
+        <h2>Add New Student</h2>
+
+        <div class="form">
+
+            <input type="text" id="name"
+                placeholder="Student Name">
+
+            <input type="text" id="roll"
+                placeholder="Roll Number">
+
+            <input type="text" id="course"
+                placeholder="Course">
+
+            <button onclick="addStudent()">+ Add Student</button>
+
+        </div>
+
+    </section>
+
+    <section class="content" id="students">
+
+        <div class="table-header">
+            <h2>Student Records</h2>
+
+            <input type="text" id="search"
+                placeholder="🔍 Search student..."
+                oninput="displayStudents()">
+        </div>
+
+        <div class="table-container">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Roll Number</th>
+                        <th>Course</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentList"></tbody>
+
+            </table>
+
+        </div>
+
+        <p id="emptyMessage"></p>
+
+    </section>
+
+    <footer>
+        © 2026 EduManage | Student Management System
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
